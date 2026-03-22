@@ -1,0 +1,132 @@
+.wrap { padding: 4px 0 8px; }
+
+.updated {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: box-shadow 0.15s;
+}
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.live { background: #E24B4A; animation: pulse 1.2s ease-in-out infinite; }
+.ended { background: #888780; }
+.upcoming { background: #EF9F27; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.format {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  background: var(--pitch);
+  color: var(--grass-pale);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.teams { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+
+.teamRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.teamName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+.teamScore {
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--pitch);
+}
+
+.teamOvers {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.matchStatus {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+.skeleton {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  height: 130px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+.error {
+  font-size: 13px;
+  color: #A32D2D;
+  background: #FCEBEB;
+  padding: 10px 14px;
+  border-radius: 8px;
+}

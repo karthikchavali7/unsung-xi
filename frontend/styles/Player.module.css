@@ -1,0 +1,116 @@
+.main { padding: 48px 0 80px; }
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.avatarLg {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--pitch);
+  color: var(--grass-light);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.name {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--pitch);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.formats { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.profileStats {
+  margin-left: auto;
+  display: flex;
+  gap: 32px;
+}
+
+.pStat { text-align: center; }
+.pStatVal {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--grass);
+}
+.pStatLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+}
+
+.signalFreq {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+}
+
+.freqTitle {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.freqBars { display: flex; flex-direction: column; gap: 10px; }
+
+.freqItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.freqItem .badge { min-width: 130px; justify-content: center; }
+
+.freqBarWrap {
+  flex: 1;
+  height: 6px;
+  background: var(--chalk);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.freqBar {
+  height: 6px;
+  background: var(--grass);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.freqCount { font-size: 13px; color: var(--ink-muted); min-width: 20px; text-align: right; }
+
+.matchesTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pitch);
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .profileStats { margin-left: 0; gap: 20px; }
+  .grid { grid-template-columns: 1fr; }
+  .name { font-size: 28px; }
+}

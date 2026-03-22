@@ -1,0 +1,108 @@
+.main { padding: 48px 0 80px; }
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--pitch);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.sub { font-size: 15px; color: var(--ink-muted); margin-bottom: 36px; }
+
+.table {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.thead {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px 140px 70px 70px 130px;
+  padding: 10px 20px;
+  background: var(--chalk);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+  font-weight: 700;
+  align-items: center;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px 140px 70px 70px 130px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: background 0.1s;
+  cursor: pointer;
+  color: inherit;
+}
+.row:last-child { border-bottom: none; }
+.row:hover { background: var(--chalk); }
+
+.rank {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.row:first-child .rank { color: var(--amber); font-size: 16px; }
+
+.playerCell { display: flex; align-items: center; gap: 10px; }
+
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--grass-pale);
+  color: #085041;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.playerName {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.num { font-size: 14px; color: var(--ink-muted); }
+
+.scoreCell { display: flex; flex-direction: column; gap: 4px; }
+
+.avgScore {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--grass);
+}
+
+.scoreBar {
+  height: 3px;
+  background: var(--chalk);
+  border-radius: 2px;
+  width: 100px;
+}
+
+.scoreBarFill {
+  height: 3px;
+  background: var(--grass);
+  border-radius: 2px;
+}
+
+.formats { display: flex; flex-wrap: wrap; gap: 3px; }
+.fmtBadge { font-size: 9px; padding: 2px 6px; }
+
+@media (max-width: 700px) {
+  .thead, .row {
+    grid-template-columns: 32px 1fr 60px 100px;
+  }
+  .thead span:nth-child(n+5),
+  .row > *:nth-child(n+5) { display: none; }
+}
