@@ -1,22 +1,17 @@
-import Head from 'next/head';
-import Navbar from '../components/Navbar';
+import Layout from '../components/Layout';
 import SubmitForm from '../components/SubmitForm';
 import styles from '../styles/Submit.module.css';
 
-export default function SubmitPage() {
+export default function SubmitPage({ mode }) {
   return (
-    <>
-      <Head>
-        <title>Submit a hero — Unsung XI</title>
-      </Head>
-      <Navbar />
-      <main className={styles.main}>
+    <Layout title="Nominate a hero" description="Nominate a cricketer who won the match without the award." mode={mode}>
+      <div className={styles.main}>
         <div className="container">
           <div className={styles.layout}>
             <div className={styles.sidebar}>
-              <h1 className={styles.title}>Submit<br />a hero</h1>
+              <h1 className={styles.title}>Nominate<br />a hero</h1>
               <p className={styles.sub}>
-                Enter the raw stats. We'll calculate the hero score automatically — rewarding what the scoreboard ignores.
+                Enter their figures and the score updates as you type. It rewards what the scoreboard ignores, not wickets or big totals.
               </p>
               <div className={styles.signals}>
                 {[
@@ -33,11 +28,16 @@ export default function SubmitPage() {
               </div>
             </div>
             <div className={styles.formWrap}>
-              <SubmitForm />
+              <SubmitForm disabled={mode === 'demo'} />
             </div>
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </Layout>
   );
+}
+
+export async function getServerSideProps() {
+  const { mode } = await import('../lib/server/store');
+  return { props: { mode: mode() } };
 }

@@ -1,18 +1,16 @@
-import Head from 'next/head';
 import Link from 'next/link';
-import Navbar from '../components/Navbar';
+import Layout from '../components/Layout';
 import { initials } from '../lib/heroScore';
 import styles from '../styles/Leaderboard.module.css';
 
-export default function Leaderboard({ players }) {
+export default function Leaderboard({ players, mode }) {
   return (
-    <>
-      <Head><title>Leaderboard — Unsung XI</title></Head>
-      <Navbar />
-      <main className={styles.main}>
+    <Layout title="Leaderboard" description="Unsung legends ranked by average hero score." mode={mode}>
+      <div className={styles.main}>
         <div className="container">
           <h1 className={styles.title}>Unsung legends</h1>
-          <p className={styles.sub}>Ranked by average hero score across all logged matches.</p>
+          <p className={styles.sub}>Ranked by average hero score across every logged performance.</p>
+          {players.length === 0 && <p className={styles.sub}>No players yet. <Link href="/submit">Nominate the first hero.</Link></p>}
 
           <div className={styles.table}>
             <div className={styles.thead}>
@@ -51,18 +49,18 @@ export default function Leaderboard({ players }) {
             ))}
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </Layout>
   );
 }
 
-export async function getServerSideProps() {
-  const API = process.env.NEXT_PUBLIC_API_URL || '';
+export async function getServerSideProps({ res }) {
+  const { leaderboard, mode } = await import('../lib/server/store');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   try {
-    const res = await fetch(`${API}/api/players/leaderboard`);
-    const players = await res.json();
-    return { props: { players: Array.isArray(players) ? players : [] } };
-  } catch {
-    return { props: { players: [] } };
+    return { props: { players: await leaderboard(), mode: mode() } };
+  } catch (e) {
+    console.error('[leaderboard]', e.message);
+    return { props: { players: [], mode: mode() } };
   }
 }

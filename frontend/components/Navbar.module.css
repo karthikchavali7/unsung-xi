@@ -65,3 +65,23 @@
   .link { padding: 6px 10px; font-size: 12px; }
   .logo { font-size: 16px; }
 }
+
+.cta {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--pitch);
+  color: var(--grass-pale);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.cta:hover { background: var(--pitch-mid); }
+
+@media (max-width: 760px) {
+  .inner { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+  .links { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .links::-webkit-scrollbar { display: none; }
+  .link { white-space: nowrap; }
+}

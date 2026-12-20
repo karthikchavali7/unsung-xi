@@ -1,176 +1,73 @@
-# Unsung XI — The Real Match Winners
+# Unsung XI — the real match winners
 
-A full-stack cricket app that celebrates players who won matches without getting Man of the Match. Built with Next.js, Express, and MongoDB.
+Unsung XI celebrates cricketers who shaped a match without being named Player of the Match:
+the bowler who strangled a chase, the batter who held an end, the fielder whose run-out turned the game.
 
----
+Fans nominate heroes with their figures and the story behind them, the app gives each performance a
+**hero score** out of 100, and fans upvote the ones they agree with. The best eleven form **the Unsung XI**.
 
-## Project Structure
+## What's in it
 
-```
-unsung-xi/
-├── frontend/          # Next.js app → deploy to Vercel
-│   ├── components/    # Navbar, MatchCard, SubmitForm
-│   ├── lib/           # API client, hero score utils
-│   ├── pages/         # index, submit, leaderboard, how-it-works, player/[name]
-│   └── styles/        # CSS modules
-└── backend/           # Express API → deploy to Railway
-    └── src/
-        ├── config/    # MongoDB connection
-        ├── controllers/
-        ├── models/    # Match schema
-        ├── routes/
-        ├── scripts/   # seed.js
-        └── utils/     # heroScore.js
-```
+- **Heroes**: browse, search and filter by format or signal; filters live in the URL so views can be shared.
+- **The Unsung XI**: the eleven best distinct players, each by their single best performance, by format.
+- **Hero pages**: full breakdown of where the points came from, voting and a share button.
+- **Player pages and leaderboard**: every logged performance per player, ranked by average hero score.
+- **Nominate**: a form with a live hero-score preview and validation (cricket overs notation, dots vs balls).
+- **Live scores** and a **daily auto-pick** of heroes from finished matches (needs a CricAPI key).
 
----
+## How it's built
 
-## Local Development
-
-### 1. Clone and install
-
-```bash
-git clone https://github.com/yourname/unsung-xi.git
-cd unsung-xi
-
-# Backend
-cd backend && npm install
-
-# Frontend
-cd ../frontend && npm install
-```
-
-### 2. Set up environment variables
-
-**Backend** — create `backend/.env`:
-```
-PORT=5000
-MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/unsung-xi
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-```
-
-**Frontend** — create `frontend/.env.local`:
-```
-NEXT_PUBLIC_API_URL=http://localhost:5000
-```
-
-### 3. Seed the database
-
-```bash
-cd backend
-node src/scripts/seed.js
-```
-
-### 4. Run both servers
-
-```bash
-# Terminal 1 — backend
-cd backend && npm run dev
-
-# Terminal 2 — frontend
-cd frontend && npm run dev
-```
-
-Open http://localhost:3000
-
----
-
-## Hero Score Formula
-
-The hero score (0–100) rewards what the scoreboard ignores:
-
-| Signal | Max pts | Measurement |
-|---|---|---|
-| Tight economy | 30 | Economy vs format par. Bonus for 0 wickets + under par. |
-| Partnership anchor | 25 | Partnership runs when not top scorer |
-| Fielding impact | 25 | Catches × 8 + run-outs × 12 |
-| Dot ball pressure | 20 | Dot ball % of total deliveries |
-
-Format par rates: Test 3.0 · ODI 5.5 · T20I 8.5 · IPL 9.0
-
----
-
-## API Reference
-
-### Matches
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/matches` | List matches. Query: `format`, `signal`, `sort`, `page`, `limit`, `q` |
-| GET | `/api/matches/:id` | Single match |
-| POST | `/api/matches` | Submit a match (score computed server-side) |
-| PATCH | `/api/matches/:id/vote` | Upvote/downvote. Body: `{ direction: "up" \| "down" }` |
-| DELETE | `/api/matches/:id` | Delete a match |
-
-### Players
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/players/leaderboard` | Top 20 players by avg hero score |
-| GET | `/api/players/:name` | Player profile + all matches |
-
-### Health
+One Next.js app (Pages Router) in `frontend/`. The pages and the API (`/api/*`) deploy together on Vercel,
+so there is no separate backend to host.
 
 ```
-GET /api/health → { status: "ok", timestamp: "..." }
+frontend/
+├── pages/            # /, /xi, /hero/[id], /player/[name], /leaderboard, /submit, /how-it-works
+│   └── api/          # matches, votes, players, xi, live, health, cron/sync
+├── components/       # Layout, Navbar, MatchCard, VoteButton, ScoreBreakdown, SubmitForm, LiveScores
+├── lib/heroScore.js  # the hero score, shared by the form preview and the API
+├── lib/server/       # MongoDB models, data access, CricAPI client, scorecard hero extractor, sync
+└── scripts/          # one-off maintenance (dedupe-synced.js)
 ```
 
----
+### Modes
 
-## Deployment
+- **Demo** (no `MONGODB_URI`): read-only, serves built-in sample heroes. Voting and nominations are off.
+- **Live** (`MONGODB_URI` set): everything on. Votes are one per visitor per hero (stored in MongoDB),
+  nominations and votes are rate-limited per IP, and only whitelisted fields are accepted.
 
-### Backend → Railway
+### Environment variables
 
-1. Push `backend/` to a GitHub repo (or monorepo)
-2. Create a new project on [railway.app](https://railway.app)
-3. Connect your repo, set root directory to `backend`
-4. Add environment variables in Railway dashboard:
-   - `MONGODB_URI` — from MongoDB Atlas
-   - `FRONTEND_URL` — your Vercel URL (set after frontend deploy)
-   - `NODE_ENV=production`
-5. Railway reads `railway.toml` automatically — no extra config needed
-6. Note your Railway URL: `https://your-app.railway.app`
+See `frontend/.env.example`. All are optional; set them in Vercel → Project → Settings → Environment Variables.
 
-### Frontend → Vercel
-
-1. Push `frontend/` to GitHub
-2. Import on [vercel.com](https://vercel.com)
-3. Set environment variable:
-   - `NEXT_PUBLIC_API_URL` = your Railway backend URL
-4. Deploy — Vercel detects Next.js automatically
-
-### MongoDB Atlas (free tier)
-
-1. Create account at [mongodb.com/atlas](https://mongodb.com/atlas)
-2. Create a free M0 cluster
-3. Database Access → add user with read/write
-4. Network Access → allow `0.0.0.0/0` (or Railway's IP)
-5. Connect → Drivers → copy the connection string
-6. Replace `<password>` and use as `MONGODB_URI`
-
----
-
-## Features
-
-- Submit any match across Test, ODI, T20I, IPL
-- Auto-computed hero score from 4 signals
-- Browse + filter by format, signal type, sort order
-- Upvote community heroes
-- Player profile pages with signal frequency breakdown
-- Leaderboard ranked by average hero score
-- SSR on all listing pages for fast initial load
-- Rate limiting + helmet security on API
-
----
-
-## Tech Stack
-
-| Layer | Tech |
+| Variable | Turns on |
 |---|---|
-| Frontend | Next.js 14 · CSS Modules · SWR |
-| Backend | Node.js · Express 4 · Mongoose |
-| Database | MongoDB Atlas |
-| Frontend deploy | Vercel |
-| Backend deploy | Railway |
-| Fonts | Syne (display) · DM Sans (body) |
+| `MONGODB_URI` | Real data, voting, nominations |
+| `CRICAPI_KEY` | Live scores and the daily auto-pick |
+| `CRON_SECRET` | The daily sync at `/api/cron/sync` (Vercel Cron sends it automatically) |
+| `ADMIN_KEY` | Admin calls via `x-admin-key`: deleting a hero, triggering a sync |
+
+Never commit real values.
+
+## Hero score
+
+Four signals, 100 points in all:
+
+| Signal | Max | How |
+|---|---|---|
+| Tight economy | 30 | Economy vs a format par (Test 3.0, ODI 5.5, T20I 8.5, IPL 9.0), from 2 overs; bonus for a wicketless spell under par |
+| Partnership anchor | 25 | 1 point per 4 partnership runs, only when not the side's top scorer |
+| Fielding impact | 25 | 8 per catch or stumping, 12 per run-out |
+| Dot ball pressure | 20 | Share of balls bowled that were dots, from 1 over |
+
+Auto-picked heroes come from CricAPI scorecards, which don't record partnerships or dot balls, so those
+two signals are 0 for them.
+
+## Local development
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local   # fill in what you need, or leave it empty for demo mode
+npm run dev                  # http://localhost:3000
+```

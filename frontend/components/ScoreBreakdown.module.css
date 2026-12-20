@@ -1,0 +1,19 @@
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: 140px 1fr 52px; align-items: center; gap: 10px; }
+.compact .row { grid-template-columns: 40px 1fr 40px; gap: 8px; }
+.label { font-size: 13px; color: var(--ink-muted); }
+.compact .label { font-size: 11px; font-family: var(--font-display); }
+.track { height: 8px; background: var(--chalk); border-radius: var(--radius-pill); overflow: hidden; }
+.compact .track { height: 5px; }
+.fill { display: block; height: 100%; border-radius: var(--radius-pill); transition: width 0.4s ease; }
+.economy { background: #1D9E75; }
+.partnership { background: #534AB7; }
+.fielding { background: #D85A30; }
+.dots { background: #EF9F27; }
+.val { font-family: var(--font-display); font-weight: 700; font-size: 13px; text-align: right; }
+.compact .val { font-size: 11px; }
+.max { color: var(--ink-faint); font-weight: 400; }
+@media (max-width: 500px) { .list:not(.compact) .row { grid-template-columns: 110px 1fr 48px; } }
+.dark .label, .dark .val { color: rgba(255,255,255,0.8); }
+.dark .max { color: rgba(255,255,255,0.4); }
+.dark .track { background: rgba(255,255,255,0.12); }

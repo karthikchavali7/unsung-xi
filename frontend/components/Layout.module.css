@@ -1,0 +1,25 @@
+.main { min-height: calc(100vh - 140px); }
+
+.demo {
+  background: var(--amber-pale);
+  color: #633806;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(99, 56, 6, 0.12);
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 32px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.footer :global(.container) {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footLinks { display: flex; gap: 16px; }
+.footLinks a:hover { color: var(--ink); text-decoration: underline; }

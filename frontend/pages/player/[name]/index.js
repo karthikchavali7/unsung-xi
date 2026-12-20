@@ -1,24 +1,22 @@
-import Head from 'next/head';
-import Navbar from '../../../components/Navbar';
+import Link from 'next/link';
+import Layout from '../../../components/Layout';
 import MatchCard from '../../../components/MatchCard';
 import { initials, SIGNAL_META } from '../../../lib/heroScore';
 import styles from '../../../styles/Player.module.css';
 
-export default function PlayerPage({ stats }) {
+export default function PlayerPage({ stats, mode, name }) {
   if (!stats) return (
-    <>
-      <Navbar />
+    <Layout title="Player not found" mode={mode}>
       <div style={{ padding: '80px 24px', textAlign: 'center', color: 'var(--ink-muted)' }}>
-        Player not found.
+        <p>No unsung performances logged for {name} yet.</p>
+        <p style={{ marginTop: 16 }}><Link href="/submit" className="btn-primary">Nominate them</Link></p>
       </div>
-    </>
+    </Layout>
   );
 
   return (
-    <>
-      <Head><title>{stats.player} — Unsung XI</title></Head>
-      <Navbar />
-      <main className={styles.main}>
+    <Layout title={stats.player} description={`${stats.player}: ${stats.totalMatches} unsung performances, average hero score ${stats.avgHeroScore}.`} mode={mode}>
+      <div className={styles.main}>
         <div className="container">
           <div className={styles.profile}>
             <div className={styles.avatarLg}>{initials(stats.player)}</div>
@@ -66,22 +64,23 @@ export default function PlayerPage({ stats }) {
 
           <h2 className={styles.matchesTitle}>All matches</h2>
           <div className={styles.grid}>
-            {stats.matches.map(m => <MatchCard key={m._id} match={m} />)}
+            {stats.matches.map(m => <MatchCard key={m._id} match={m} readOnly={mode === 'demo'} />)}
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </Layout>
   );
 }
 
-export async function getServerSideProps({ params }) {
-  const API = process.env.NEXT_PUBLIC_API_URL || '';
+export async function getServerSideProps({ params, res }) {
+  const { player, mode } = await import('../../../lib/server/store');
+  const name = String(params.name || '');
+  let stats = null;
   try {
-    const res = await fetch(`${API}/api/players/${encodeURIComponent(params.name)}`);
-    if (!res.ok) return { props: { stats: null } };
-    const stats = await res.json();
-    return { props: { stats } };
-  } catch {
-    return { props: { stats: null } };
+    stats = await player(name);
+  } catch (e) {
+    console.error('[player]', e.message);
   }
+  if (!stats) res.statusCode = 404;
+  return { props: { stats, mode: mode(), name } };
 }

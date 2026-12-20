@@ -1,8 +1,6 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": ".next",
   "framework": "nextjs",
-  "env": {
-    "NEXT_PUBLIC_API_URL": "https://your-backend.railway.app"
-  }
+  "crons": [
+    { "path": "/api/cron/sync", "schedule": "30 18 * * *" }
+  ]
 }

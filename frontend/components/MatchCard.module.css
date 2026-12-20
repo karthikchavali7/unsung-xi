@@ -144,50 +144,12 @@
   margin-bottom: 14px;
 }
 
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.upvote {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 6px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink-muted);
-  transition: all 0.15s;
-  font-family: var(--font-body);
-}
-.upvote:hover { background: var(--grass-pale); color: #085041; border-color: var(--grass-light); }
-.voted { background: var(--grass-pale); color: #085041; border-color: var(--grass-light); }
-
-.breakdown {
-  display: flex;
-  gap: 6px;
-  align-items: flex-end;
-}
-.bdItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.bdBar {
-  width: 6px;
-  background: var(--grass);
-  border-radius: 2px;
-  min-height: 2px;
-  opacity: 0.6;
-  transition: height 0.3s;
-}
-.bdLabel { font-size: 9px; color: var(--ink-faint); }
-
-@media (max-width: 500px) {
-  .stats { grid-template-columns: 1fr 1fr; }
+a.name:hover { text-decoration: underline; }
+a.scoreWrap:hover .score { color: var(--pitch); }
+.autoBadge { background: var(--chalk); color: var(--ink-muted); font-size: 10px; padding: 2px 8px; }
+.more { font-size: 13px; font-weight: 500; color: var(--grass); }
+.more:hover { color: var(--pitch); }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+@media (max-width: 520px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
